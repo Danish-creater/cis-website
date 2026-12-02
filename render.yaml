@@ -1,0 +1,20 @@
+# One-click deploy settings for Render.com (New → Blueprint → pick this repo).
+services:
+  - type: web
+    name: cis-website
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false # Render asks you to paste the key; it is never stored in GitHub
+      - key: VITE_SITE_URL
+        sync: false # your final web address, e.g. https://ciseducation.org
